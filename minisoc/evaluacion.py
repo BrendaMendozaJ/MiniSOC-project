@@ -37,6 +37,27 @@ def convertir_a_wav(ruta, forzar=False):
     return destino
 
 
+def normalizar_video(ruta, fps=10, forzar=False):
+    """Devuelve la ruta de una copia del video con velocidad de cuadros CONSTANTE (`<video>.cfr.mp4`).
+
+    Las grabaciones de webcam suelen tener velocidad variable. El detector busca el cuadro numero
+    `t x fps`, asi que con velocidad variable la deteccion se corre respecto al tiempo del reproductor
+    (en una prueba extrema, 2,5 s) y se desalinea de las anotaciones. La copia tambien trae un cuadro
+    clave por segundo, lo que hace mas rapida y exacta la busqueda de cuadros. El original no se toca.
+    Sin ffmpeg se avisa y se usa el video original."""
+    destino = os.path.splitext(ruta)[0] + ".cfr.mp4"
+    if os.path.exists(destino) and not forzar and os.path.getmtime(destino) >= os.path.getmtime(ruta):
+        return destino
+    if shutil.which("ffmpeg") is None:
+        print("AVISO: sin ffmpeg no se normaliza la velocidad de cuadros; si la grabacion es de velocidad "
+              "variable, los tiempos pueden desalinearse (Mac: brew install ffmpeg).")
+        return ruta
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", ruta, "-vf", f"fps={fps}", "-an",
+                    "-c:v", "libx264", "-preset", "veryfast", "-g", str(fps), "-pix_fmt", "yuv420p", destino],
+                   check=True)
+    return destino
+
+
 class EvaluadorEscenario:
     def __init__(self, nombre, video=None, audio=None, anotaciones=None, audio_calibracion=None,
                  calibracion_s=20.0, carpeta="resultados", paso=0.5, modelo="yolo11n.pt",
@@ -54,16 +75,16 @@ class EvaluadorEscenario:
         self.modelo = modelo
         self.clase_visual = clase_visual  # se puede reemplazar en pruebas
 
-    def _duracion(self, anot):
+    def _duracion(self, anot, video):
         if anot is not None and anot.duracion:
             return anot.duracion
         duraciones = []
         if self.audio:
             fs, x = DetectorAudioArchivo.leer_wav(self.audio)
             duraciones.append(len(x) / fs)
-        if self.video:
+        if video:
             import cv2
-            cap = cv2.VideoCapture(self.video)
+            cap = cv2.VideoCapture(video)
             fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
             n = cap.get(cv2.CAP_PROP_FRAME_COUNT)
             cap.release()
@@ -75,11 +96,12 @@ class EvaluadorEscenario:
 
     def ejecutar(self):
         anot = Anotaciones.cargar(self.anotaciones) if self.anotaciones else None
-        duracion = self._duracion(anot)
+        video = normalizar_video(self.video) if self.video else None   # velocidad de cuadros constante
+        duracion = self._duracion(anot, video)
         detectores = []
         visual = None
-        if self.video:
-            visual = self.clase_visual(self.video, self.modelo)
+        if video:
+            visual = self.clase_visual(video, self.modelo)
             detectores.append(visual)
         if self.audio:
             detectores.append(DetectorAudioArchivo(self.audio, self.audio_calibracion, self.calibracion_s))

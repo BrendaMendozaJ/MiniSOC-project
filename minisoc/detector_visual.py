@@ -1,7 +1,8 @@
 """PERSONA 1 (Vision): detector de personas con la camara.
 
 - DetectorVisualSimulado: datos falsos para probar el flujo (ya funciona).
-- DetectorVisualYOLO: camara real + YOLO (SIN PROBAR: es el punto de partida de la Persona 1).
+- DetectorVisualYOLO: camara real + YOLO (la ruta de codigo esta probada con un video como fuente,
+  ver pruebas/prueba_yolo_real.py; FALTA probarla con la camara real).
 - DetectorVisualVideo: procesa un video grabado (evaluacion repetible y ejecucion en la nube).
 
 Probar solo este modulo:   python -m minisoc.detector_visual
@@ -60,7 +61,8 @@ class DetectorVisualSimulado(DetectorBase):
 
 
 class DetectorVisualYOLO(DetectorBase):
-    """Camara real + YOLO. SIN PROBAR. La Persona 1 debe completarlo y medir FPS/latencia.
+    """Camara real + YOLO. Probada con un video como fuente (fuente_video=...); falta probarla con la camara
+    real. La Persona 1 debe medir FPS/latencia en su equipo.
 
     Requiere: pip install ultralytics opencv-python
     Ideas para la Persona 1: guardar capturas con cajas, leer un video grabado
@@ -81,7 +83,10 @@ class DetectorVisualYOLO(DetectorBase):
         import cv2  # importacion tardia: el modo simulado no la necesita
         from ultralytics import YOLO
 
+        import numpy as np
+
         self._modelo = YOLO(self.modelo_ruta)
+        self._modelo(np.zeros((480, 640, 3), dtype=np.uint8), verbose=False)  # calentamiento (1a inferencia lenta)
         self._cap = cv2.VideoCapture(self.fuente if self.fuente is not None else self.indice)
         if not self._cap.isOpened():
             raise RuntimeError("No se pudo abrir la camara/video. Revisa permisos del sistema.")
@@ -143,6 +148,14 @@ class DetectorVisualVideo(DetectorBase):
         n_cuadros = self._cap.get(cv2.CAP_PROP_FRAME_COUNT)
         self.duracion_s = n_cuadros / self.fps_video if n_cuadros and n_cuadros > 0 else None
         self._modelo = self._cargar_modelo()
+        if self._modelo is not None:
+            self._calentar()
+
+    def _calentar(self):
+        """La primera inferencia es mucho mas lenta (inicializacion). Se hace una de calentamiento para que
+        la latencia medida despues sea la de funcionamiento normal."""
+        import numpy as np
+        self._contar_personas(np.zeros((480, 640, 3), dtype=np.uint8))
 
     def leer_eventos(self, t: float) -> List[Evento]:
         self._cap.set(self._cv2.CAP_PROP_POS_FRAMES, int(round(t * self.fps_video)))

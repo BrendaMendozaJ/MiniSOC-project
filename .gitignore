@@ -23,3 +23,4 @@ venv/
 
 # Generado por pruebas/prueba_modo_archivo.py
 /datos_sinteticos/
+/datos_ensayo/

@@ -24,12 +24,20 @@ Cada ejecucion genera ademas un **reporte HTML** (`resultados/reporte.html`; en 
 
 **Los resultados simulados y sinteticos NO se usan en el informe**: son solo para probar el flujo.
 
-Grabaciones reales: ver **docs/GUIA_ESCENARIOS.md** (que grabar, como anotarlo, como correrlo).
-Nube: abrir **notebooks/MiniSOC_Colab.ipynb** en Google Colab (no hay camara en Colab, solo se procesan archivos).
+Grabaciones reales: ver **docs/GUIA_ESCENARIOS.md** (que grabar, como anotarlo, como correrlo) y, para el dia de
+grabacion, **docs/CHECKLIST_JUEVES.md** (paso a paso hasta tener los numeros del informe).
+Nube: abrir **notebooks/MiniSOC_Colab.ipynb** en Google Colab (no hay camara en Colab, solo se procesan archivos;
+necesita `MiniSOC-project.zip` y la carpeta `datos/` dentro de `MiniSOC/` en Drive).
+
+Documentacion: **docs/ARQUITECTURA.md** (flujo, reglas, parametros, metricas; base de los capitulos 4 y 5 del informe),
+**docs/ENSAYO_BASE.md** (ensayo tecnico de toda la cadena + guion base con tiempos para ensayar la exposicion).
 
 **Pruebas automaticas** (sin camara ni microfono): `python -m unittest pruebas.test_reglas -v` (24 pruebas: reglas R1-R4,
 persistencia, enfriamiento, respuesta, metricas, anotaciones y una guarda de regresion del escenario simulado).
 Prueba de YOLO real (requiere `pip install ultralytics`): `python -m pruebas.prueba_yolo_real`.
+Ensayo de toda la cadena con YOLO real y 5 escenarios sinteticos (requiere ultralytics y ffmpeg):
+`python -m pruebas.ensayo_yolo_lote` (validacion del codigo, **no** son resultados del proyecto).
+Normalizacion de video de velocidad variable: `python -m unittest pruebas.test_video -v`.
 
 Cada modulo se prueba por separado: `python -m minisoc.detector_visual`, `...detector_audio`,
 `...fusion`, `...respuesta`, `...registro`, `...metricas`, `...reporte`, `...barrido`, `...anotaciones`.
@@ -41,9 +49,9 @@ MiniSOC/
   main.py, evaluar_lote.py     # punto de entrada (nucleo del equipo)
   minisoc/                     # paquete: detectores, correlacion, respuesta, registro, metricas
   datos/                       # anotaciones .json de los escenarios (los videos/audios NO se suben, ver .gitignore)
-  docs/GUIA_ESCENARIOS.md      # que grabar y como evaluar
+  docs/                        # GUIA_ESCENARIOS, CHECKLIST_JUEVES, ARQUITECTURA, ENSAYO_BASE
   notebooks/MiniSOC_Colab.ipynb
-  pruebas/                     # prueba del modo archivo con datos sinteticos
+  pruebas/                     # pruebas automaticas, prueba de YOLO real y ensayo de la cadena completa
   prototipo_vision/            # primer prototipo funcional con camara y microfono reales (ver abajo)
 ```
 

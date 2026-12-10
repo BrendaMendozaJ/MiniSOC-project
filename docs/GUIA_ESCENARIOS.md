@@ -50,31 +50,40 @@ Nadie sigue el guion al segundo. Despues de grabar, abran cada video en el repro
 
 ## 4. Como correrlo
 
-**En la nube (recomendado si YOLO no instala en tu laptop):** abran `MiniSOC_Colab.ipynb` en Google Colab,
-suban la carpeta `datos/` a Drive y ejecuten las celdas.
+**En la nube (recomendado si YOLO no instala en tu laptop):** abran `notebooks/MiniSOC_Colab.ipynb` en Google Colab.
+En Drive, dentro de una carpeta `MiniSOC/`, pongan `MiniSOC-project.zip` (GitHub → Code → Download ZIP) y la carpeta
+`datos/` (videos + `.json`), y ejecuten las celdas en orden. Paso a paso: `docs/CHECKLIST_JUEVES.md`.
 
 **En una laptop con YOLO instalado** (`pip install ultralytics opencv-python`), todos los escenarios a la vez:
 ```
-python evaluar_lote.py --carpeta datos --audio-calibracion datos/calibracion.mov
+python evaluar_lote.py --carpeta datos --audio-calibracion datos/calibracion.mov \
+    --modelo prototipo_vision/yolov8n.pt
+python barrido_parametros.py --resultados resultados --datos datos     # sensibilidad a los parametros
 ```
+(`--modelo prototipo_vision/yolov8n.pt` usa el modelo que ya viene en el repo; sin esa opcion se descarga `yolo11n.pt`.)
+
 Un solo escenario:
 ```
 python main.py --archivos --nombre E4 --video datos/E4_persona_y_aplauso.mov \
     --audio datos/E4_persona_y_aplauso.mov --anotaciones datos/E4_persona_y_aplauso.json \
-    --audio-calibracion datos/calibracion.mov
+    --audio-calibracion datos/calibracion.mov --modelo prototipo_vision/yolov8n.pt
 ```
 El audio se extrae solo con `ffmpeg` (Mac: `brew install ffmpeg`; en Colab ya viene). Si no hay archivo de
 calibracion, se usan los primeros 20 s de cada audio (entonces no empiecen a hacer ruido antes).
+Si el video tiene velocidad de cuadros variable (pasa con webcams), el evaluador crea una copia `*.cfr.mp4` a
+cuadros constantes junto al original para que los tiempos coincidan con las anotaciones (necesita `ffmpeg`).
 
 Probar que todo el flujo funciona **sin grabaciones** (datos sinteticos, sin YOLO):
 ```
 python -m pruebas.prueba_modo_archivo
 ```
+Ensayo con YOLO real sobre grabaciones sinteticas: `docs/ENSAYO_BASE.md` (Parte A).
 
 ## 5. Que sale y como usarlo en el informe
 
-En `resultados/<escenario>/`: `registro.txt`, `registro.jsonl`, `resumen.txt` y `linea_tiempo.png`.
-En `resultados/`: `evaluacion_global.txt` y `evaluacion_global.png`.
+En `resultados/<escenario>/`: `registro.txt`, `registro.jsonl`, `resumen.txt`, `linea_tiempo.png` y `reporte.html`.
+En `resultados/`: `evaluacion_global.txt`, `evaluacion_global.png` y `reporte_global.html` (indice con enlaces; se abre
+con doble clic). Del barrido: `barrido.txt`, `barrido.csv`, `barrido.png` y `barrido_2d.png`.
 
 - **Recall** = incidentes detectados / incidentes reales. **Precision (por incidente)** = detectados / (detectados + falsas alarmas).
 - **MTTD** (tiempo medio de deteccion) = promedio de (primera alerta valida − inicio real del incidente).
