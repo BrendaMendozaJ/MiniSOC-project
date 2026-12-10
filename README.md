@@ -73,6 +73,14 @@ ni asigna severidad; el nucleo (`minisoc/`) recibe eventos continuos y hace la c
 - Cada script muestra resultados en **consola** y los guarda en **.txt** y **.png**.
 - Los 3 integrantes deben poder explicar TODO el sistema, aunque cada uno lidere un modulo.
 
+## Integrantes
+
+- Brenda Cecilia Mendoza Jaime (Nucleo)
+- Dulce Hernandez
+- Steven Yalico
+
+Curso: Algoritmos y Estructuras de Datos II (BMA20) - PC5 Proyecto Final Aplicado.
+
 ## Reparto de roles
 
 | | Persona 1 - VISION | Persona 2 - AUDIO | Persona 3 - NUCLEO |
