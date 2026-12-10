@@ -16,6 +16,10 @@ pip install -r requirements.txt     # base: numpy, scikit-learn, matplotlib, sci
 python main.py --simulado           # resultados en resultados/
 python -m pruebas.prueba_modo_archivo   # prueba el modo archivo con datos sinteticos (sin YOLO)
 ```
+**Analisis de sensibilidad** (despues de evaluar el lote): `python barrido_parametros.py --resultados resultados --datos datos`
+re-ejecuta solo el motor de correlacion con distintos parametros sobre los eventos ya guardados (no repite YOLO ni audio) y
+genera `barrido.txt`, `barrido.csv`, `barrido.png` y `barrido_2d.png`. Sin grabaciones: `python barrido_parametros.py --simulado`.
+
 Cada ejecucion genera ademas un **reporte HTML** (`resultados/reporte.html`; en modo lote, `reporte_global.html` con enlaces por escenario): se abre con doble clic en el navegador, sin servidor.
 
 **Los resultados simulados y sinteticos NO se usan en el informe**: son solo para probar el flujo.
@@ -24,7 +28,7 @@ Grabaciones reales: ver **docs/GUIA_ESCENARIOS.md** (que grabar, como anotarlo, 
 Nube: abrir **notebooks/MiniSOC_Colab.ipynb** en Google Colab (no hay camara en Colab, solo se procesan archivos).
 
 Cada modulo se prueba por separado: `python -m minisoc.detector_visual`, `...detector_audio`,
-`...fusion`, `...respuesta`, `...registro`, `...metricas`, `...reporte`, `...anotaciones`.
+`...fusion`, `...respuesta`, `...registro`, `...metricas`, `...reporte`, `...barrido`, `...anotaciones`.
 
 ## Estructura del repositorio
 
@@ -61,7 +65,7 @@ ni asigna severidad; el nucleo (`minisoc/`) recibe eventos continuos y hace la c
 
 | | Persona 1 - VISION | Persona 2 - AUDIO | Persona 3 - NUCLEO |
 |---|---|---|---|
-| Archivo(s) | `detector_visual.py` | `detector_audio.py` | `fusion.py`, `respuesta.py`, `registro.py`, `metricas.py`, `reporte.py`, `anotaciones.py`, `evaluacion.py`, `nucleo.py`, `main.py`, `evaluar_lote.py` |
+| Archivo(s) | `detector_visual.py` | `detector_audio.py` | `fusion.py`, `respuesta.py`, `registro.py`, `metricas.py`, `reporte.py`, `barrido.py`, `anotaciones.py`, `evaluacion.py`, `nucleo.py`, `main.py`, `evaluar_lote.py` |
 | Tarea principal | Validar `DetectorVisualVideo` (YOLO sobre videos) y `DetectorVisualYOLO` (camara en vivo) | Validar `DetectorAudioArchivo` y `DetectorAudioReal`; ajustar umbrales con grabaciones | Reglas, playbooks, anotaciones, metricas, evaluacion por lote e integracion |
 | Mide | FPS, latencia por cuadro, personas bien contadas | Falsos positivos por minuto, deteccion de aplausos/golpes/voz | MTTD, recall, precision, falsas alarmas, latencia sensor->alerta |
 | Extra | Capturas con cajas al activarse ALTA | (Opcional) `DetectorVoz`: Whisper + toxicidad | Notificacion (Telegram/AWS SNS) si sobra tiempo |
