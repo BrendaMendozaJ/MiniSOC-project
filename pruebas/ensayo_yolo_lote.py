@@ -7,7 +7,7 @@ Arma 5 escenarios de 40 s con el MISMO formato que las grabaciones reales (carpe
 Sirve para descubrir errores de la cadena (formatos, ffmpeg, rutas, YOLO) ANTES de usar grabaciones propias.
 NO mide el desempeno real del sistema: las cifras de aqui no van al informe.
 
-Requiere:  pip install ultralytics opencv-python scipy   y   ffmpeg instalado
+Requiere:  pip install ultralytics opencv-python scipy imageio-ffmpeg   (o ffmpeg instalado)
 Ejecutar:  python -m pruebas.ensayo_yolo_lote [--modelo prototipo_vision/yolov8n.pt]
 """
 import argparse
@@ -22,7 +22,7 @@ from scipy.io import wavfile
 
 from evaluar_lote import EvaluadorLote
 from minisoc.barrido import BarridoParametros
-from minisoc.utilidades import guardar_txt
+from minisoc.utilidades import buscar_ffmpeg, guardar_txt
 
 FS, FPS, TAM, DURACION = 16000, 10, (640, 480), 40
 AVISO = "*** ENSAYO CON FOTOS DE MUESTRA Y AUDIO SINTETICO: valida la cadena, NO son resultados del proyecto ***"
@@ -75,14 +75,14 @@ class EnsayoYoloLote:
             out.write(fotos[n_personas] if visible and visible[0] <= t < visible[1] else fotos["pared"])
         out.release()
         self._audio(wav, rafaga)
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", mudo, "-i", wav, "-c:v", "copy",
+        subprocess.run([buscar_ffmpeg(), "-loglevel", "error", "-y", "-i", mudo, "-i", wav, "-c:v", "copy",
                         "-c:a", "aac", destino], check=True)
         os.remove(mudo)
         os.remove(wav)
 
     def generar(self):
-        if shutil.which("ffmpeg") is None:
-            sys.exit("Falta ffmpeg (Mac: brew install ffmpeg).")
+        if buscar_ffmpeg() is None:
+            sys.exit("Falta ffmpeg (pip install imageio-ffmpeg).")
         shutil.rmtree(self.carpeta, ignore_errors=True)
         os.makedirs(self.carpeta)
         fotos = self._fotos()

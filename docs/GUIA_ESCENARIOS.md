@@ -68,7 +68,7 @@ python main.py --archivos --nombre E4 --video datos/E4_persona_y_aplauso.mov \
     --audio datos/E4_persona_y_aplauso.mov --anotaciones datos/E4_persona_y_aplauso.json \
     --audio-calibracion datos/calibracion.mov --modelo prototipo_vision/yolov8n.pt
 ```
-El audio se extrae solo con `ffmpeg` (Mac: `brew install ffmpeg`; en Colab ya viene). Si no hay archivo de
+El audio se extrae solo con `ffmpeg` (Mac: `pip install imageio-ffmpeg`; en Colab ya viene). Si no hay archivo de
 calibracion, se usan los primeros 20 s de cada audio (entonces no empiecen a hacer ruido antes).
 Si el video tiene velocidad de cuadros variable (pasa con webcams), el evaluador crea una copia `*.cfr.mp4` a
 cuadros constantes junto al original para que los tiempos coincidan con las anotaciones (necesita `ffmpeg`).

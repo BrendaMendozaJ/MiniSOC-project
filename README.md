@@ -35,7 +35,7 @@ Documentacion: **docs/ARQUITECTURA.md** (flujo, reglas, parametros, metricas; ba
 **Pruebas automaticas** (sin camara ni microfono): `python -m unittest pruebas.test_reglas -v` (24 pruebas: reglas R1-R4,
 persistencia, enfriamiento, respuesta, metricas, anotaciones y una guarda de regresion del escenario simulado).
 Prueba de YOLO real (requiere `pip install ultralytics`): `python -m pruebas.prueba_yolo_real`.
-Ensayo de toda la cadena con YOLO real y 5 escenarios sinteticos (requiere ultralytics y ffmpeg):
+Ensayo de toda la cadena con YOLO real y 5 escenarios sinteticos (requiere ultralytics y ffmpeg; en Mac: `pip install imageio-ffmpeg`):
 `python -m pruebas.ensayo_yolo_lote` (validacion del codigo, **no** son resultados del proyecto).
 Normalizacion de video de velocidad variable: `python -m unittest pruebas.test_video -v`.
 

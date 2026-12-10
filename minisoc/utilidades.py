@@ -1,5 +1,6 @@
 """Funciones comunes para guardar resultados (txt y png) en 'resultados/'."""
 import os
+import shutil
 
 import matplotlib
 
@@ -24,3 +25,18 @@ def guardar_figura(fig, nombre, carpeta=CARPETA_RESULTADOS):
     fig.savefig(ruta, dpi=120, bbox_inches="tight")
     plt.close(fig)
     return ruta
+
+
+def buscar_ffmpeg():
+    """Ruta del ejecutable de ffmpeg, o None si no hay.
+
+    Primero el ffmpeg instalado en el sistema (brew, apt, Colab). Si no existe, el que trae el paquete
+    pip `imageio-ffmpeg` (pip install imageio-ffmpeg), que no necesita Homebrew ni compilar nada."""
+    ruta = shutil.which("ffmpeg")
+    if ruta:
+        return ruta
+    try:
+        import imageio_ffmpeg
+        return imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception:       # paquete ausente o binario no disponible
+        return None

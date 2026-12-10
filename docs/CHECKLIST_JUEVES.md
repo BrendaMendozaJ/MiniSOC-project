@@ -12,7 +12,7 @@ sigan la tabla de problemas al final. Tiempo total estimado: **3 a 4 horas** (1 
 - [ ] `git fetch` y `git checkout main` (o la rama que el equipo acordó) y `git pull`.
 - [ ] `python -m unittest pruebas.test_reglas` → debe decir `OK` (24 pruebas).
 - [ ] `python main.py --simulado` corre sin errores (solo para ver que el entorno está bien).
-- [ ] Mac: `brew install ffmpeg` (una vez). Comprobar con `ffmpeg -version`.
+- [ ] Mac: `pip install opencv-python imageio-ffmpeg` (una vez; trae su propio ffmpeg, **no uses `brew install ffmpeg`**: en macOS 12 compila durante horas). Comprobar con `python -m unittest pruebas.test_video -v` (debe decir `OK`, sin `skipped`).
 - [ ] Elegir **un cuarto y un lugar fijo** para la laptop. Cámara quieta, misma luz, sin música ni TV.
 - [ ] Una persona más (integrante del equipo, adulta y que consienta) para el escenario E5. Si no hay nadie
   disponible, E5 se omite y se declara en el informe.
@@ -122,7 +122,7 @@ python main.py --real --segundos 60 --modelo prototipo_vision/yolov8n.pt
 
 | Problema | Causa probable | Solución |
 |---|---|---|
-| `ffmpeg: command not found` | falta ffmpeg | Mac: `brew install ffmpeg` |
+| `Falta ffmpeg` / `ffmpeg: command not found` | falta ffmpeg | `pip install imageio-ffmpeg` (en Colab ya viene) |
 | `FileNotFoundError` con la calibración | extensión distinta | cambiar `CALIBRACION` en la celda 1 |
 | Un escenario no aparece en la evaluación | el lote parte de los `.json`: si el `.json` no se llama igual que el video, o falta, se omite (con un AVISO si hay `.json` sin video) | mismo nombre exacto, distinta extensión |
 | Todo el audio sale anómalo | calibración con ruido distinto al de los escenarios | regrabar la calibración en el mismo cuarto y con el mismo volumen |

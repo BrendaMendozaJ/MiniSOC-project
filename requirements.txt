@@ -6,7 +6,7 @@ scipy
 
 # Modo archivo (videos/audios grabados)
 # opencv-python          (la instala ultralytics en Colab; en una laptop: pip install opencv-python)
-# ffmpeg (programa, no es paquete pip): Mac -> brew install ffmpeg ; en Colab ya viene
+# ffmpeg: en Mac/Windows -> pip install imageio-ffmpeg (trae su propio ffmpeg, sin Homebrew) ; en Colab ya viene
 
 # Persona 1 (vision, YOLO)
 # ultralytics

@@ -7,7 +7,6 @@ entre los 10 y los 20 s del reproductor) y comprueba que, tras `normalizar_video
 persona en el momento correcto.
 """
 import os
-import shutil
 import subprocess
 import tempfile
 import unittest
@@ -18,8 +17,10 @@ try:
 except ImportError:          # sin opencv se omite
     cv2 = None
 
+from minisoc.utilidades import buscar_ffmpeg
 
-@unittest.skipUnless(cv2 is not None and shutil.which("ffmpeg"), "requiere opencv y ffmpeg")
+
+@unittest.skipUnless(cv2 is not None and buscar_ffmpeg(), "requiere opencv y ffmpeg")
 class PruebasNormalizarVideo(unittest.TestCase):
     @staticmethod
     def _tramo(ruta, fps, segundos, persona):
@@ -48,7 +49,7 @@ class PruebasNormalizarVideo(unittest.TestCase):
             with open(os.path.join(tmp, "l.txt"), "w") as f:
                 f.write("file 'a.mp4'\nfile 'b.mp4'\nfile 'c.mp4'\n")
             vfr = os.path.join(tmp, "vfr.mp4")
-            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i",
+            subprocess.run([buscar_ffmpeg(), "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i",
                             os.path.join(tmp, "l.txt"), "-c", "copy", vfr], check=True)
             ini0, _ = self._intervalo(vfr)
             self.assertGreater(abs(ini0 - 10.0), 1.0, "el video de prueba deberia estar desalineado sin normalizar")

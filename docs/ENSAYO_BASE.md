@@ -35,7 +35,7 @@ escenario dé el resultado esperado, verifica que existan los archivos de salida
 
 ### A.2 Cómo correrlo
 
-Necesita `ultralytics`, `opencv-python` y `ffmpeg`. Dos opciones:
+Necesita `ultralytics`, `opencv-python` y `ffmpeg` (en la Mac basta `pip install imageio-ffmpeg`). Dos opciones:
 
 **En Google Colab (lo más seguro, ya trae ffmpeg):** abran `notebooks/MiniSOC_Colab.ipynb`, ejecuten las
 celdas 1 y 2 (conectar Drive, descomprimir el proyecto e instalar dependencias) y en una celda nueva escriban:
@@ -47,8 +47,7 @@ celdas 1 y 2 (conectar Drive, descomprimir el proyecto e instalar dependencias) 
 **En tu Mac** (solo si `pip install ultralytics` te funciona con tu Python 3.14; si no instala, usa Colab):
 
 ```
-brew install ffmpeg            # una sola vez
-pip install ultralytics opencv-python
+pip install ultralytics opencv-python imageio-ffmpeg
 python -m pruebas.ensayo_yolo_lote      # usa prototipo_vision/yolov8n.pt (viene en el repo)
 ```
 
@@ -86,7 +85,7 @@ RESULTADO: OK
 
 | Síntoma | Causa probable | Qué hacer |
 |---|---|---|
-| `ffmpeg: command not found` | falta ffmpeg | Mac: `brew install ffmpeg` |
+| `Falta ffmpeg` / `ffmpeg: command not found` | falta ffmpeg | `pip install imageio-ffmpeg` (en Colab ya viene) |
 | `No module named ultralytics` | falta instalar | `pip install ultralytics` (si falla en tu Mac, usa Colab) |
 | `No se encontro el modelo` | no estás en la carpeta raíz del proyecto, o falta `prototipo_vision/yolov8n.pt` | `cd` a la raíz del repo, o pasa `--modelo ruta/al/yolov8n.pt` |
 | Algún escenario dice `FALLA` | cambió alguna regla o parámetro | correr `python -m unittest pruebas.test_reglas -v` para ver qué regla se rompió |

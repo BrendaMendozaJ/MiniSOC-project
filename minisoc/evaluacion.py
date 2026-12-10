@@ -4,7 +4,6 @@ EvaluadorEscenario corre UN escenario y calcula las metricas contra sus anotacio
 (Para varios escenarios a la vez, ver evaluar_lote.py en la raiz del proyecto.)
 """
 import os
-import shutil
 import subprocess
 
 from .anotaciones import Anotaciones
@@ -16,7 +15,7 @@ from .nucleo import MiniSOC
 from .registro import Registro
 from .reporte import ReporteHTML
 from .respuesta import Respuesta
-from .utilidades import guardar_txt
+from .utilidades import buscar_ffmpeg, guardar_txt
 
 EXTENSIONES_VIDEO = (".mp4", ".mov", ".mkv", ".avi", ".webm")
 
@@ -29,10 +28,11 @@ def convertir_a_wav(ruta, forzar=False):
     destino = os.path.splitext(ruta)[0] + ".wav"
     if os.path.exists(destino) and not forzar:
         return destino
-    if shutil.which("ffmpeg") is None:
-        raise RuntimeError("Falta ffmpeg para convertir a .wav. En Mac: brew install ffmpeg. "
-                           "En Colab ya viene instalado.")
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", ruta, "-vn", "-ac", "1",
+    ffmpeg = buscar_ffmpeg()
+    if ffmpeg is None:
+        raise RuntimeError("Falta ffmpeg para convertir a .wav. Instalalo con: pip install imageio-ffmpeg "
+                           "(o brew install ffmpeg). En Colab ya viene instalado.")
+    subprocess.run([ffmpeg, "-loglevel", "error", "-y", "-i", ruta, "-vn", "-ac", "1",
                     "-ar", "16000", destino], check=True)
     return destino
 
@@ -48,11 +48,12 @@ def normalizar_video(ruta, fps=10, forzar=False):
     destino = os.path.splitext(ruta)[0] + ".cfr.mp4"
     if os.path.exists(destino) and not forzar and os.path.getmtime(destino) >= os.path.getmtime(ruta):
         return destino
-    if shutil.which("ffmpeg") is None:
+    ffmpeg = buscar_ffmpeg()
+    if ffmpeg is None:
         print("AVISO: sin ffmpeg no se normaliza la velocidad de cuadros; si la grabacion es de velocidad "
-              "variable, los tiempos pueden desalinearse (Mac: brew install ffmpeg).")
+              "variable, los tiempos pueden desalinearse (pip install imageio-ffmpeg).")
         return ruta
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", ruta, "-vf", f"fps={fps}", "-an",
+    subprocess.run([ffmpeg, "-loglevel", "error", "-y", "-i", ruta, "-vf", f"fps={fps}", "-an",
                     "-c:v", "libx264", "-preset", "veryfast", "-g", str(fps), "-pix_fmt", "yuv420p", destino],
                    check=True)
     return destino
