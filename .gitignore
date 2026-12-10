@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editores / sistema
+.idea/
+.vscode/
+.DS_Store
+
+# Resultados generados por main.py / evaluar_lote.py (en la raiz)
+/resultados/
+
+# Grabaciones: pesan mucho y tienen caras/voces -> van a Drive, NO a GitHub
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.wav
+*.m4a
+*.mp3
+
+# Generado por pruebas/prueba_modo_archivo.py
+/datos_sinteticos/

@@ -1,0 +1,18 @@
+# Base (todos): modo simulado, anotaciones, metricas
+numpy
+scikit-learn
+matplotlib
+scipy
+
+# Modo archivo (videos/audios grabados)
+# opencv-python          (la instala ultralytics en Colab; en una laptop: pip install opencv-python)
+# ffmpeg (programa, no es paquete pip): Mac -> brew install ffmpeg ; en Colab ya viene
+
+# Persona 1 (vision, YOLO)
+# ultralytics
+
+# Persona 2 (audio en vivo)
+# sounddevice
+# Nivel avanzado opcional:
+# faster-whisper
+# pysentimiento

@@ -1,0 +1,19 @@
+{
+  "nombre": "NOMBRE_DEL_ESCENARIO (igual que el video)",
+  "duracion": 60,
+  "incidentes": [
+    {
+      "inicio": 25,
+      "fin": 31,
+      "severidad": "ALTA",
+      "descripcion": "que pasa: persona visible + aplausos"
+    },
+    {
+      "inicio": 40,
+      "fin": 48,
+      "severidad": "MEDIA",
+      "descripcion": "otro incidente, si lo hay"
+    }
+  ],
+  "ayuda": "Tiempos en segundos desde el inicio del video, medidos con el reproductor. severidad = MINIMA esperada (MEDIA o ALTA). Persona sola NO es incidente. Sin incidentes: \"incidentes\": []"
+}

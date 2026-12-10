@@ -1,0 +1,12 @@
+{
+  "nombre": "E4_persona_y_aplauso",
+  "duracion": 60,
+  "incidentes": [
+    {
+      "inicio": 25,
+      "fin": 31,
+      "severidad": "ALTA",
+      "descripcion": "Persona visible mas aplausos"
+    }
+  ]
+}

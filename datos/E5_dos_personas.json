@@ -1,0 +1,12 @@
+{
+  "nombre": "E5_dos_personas",
+  "duracion": 60,
+  "incidentes": [
+    {
+      "inicio": 20,
+      "fin": 45,
+      "severidad": "MEDIA",
+      "descripcion": "Dos personas en escena"
+    }
+  ]
+}

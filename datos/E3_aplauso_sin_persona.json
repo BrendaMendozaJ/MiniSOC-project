@@ -1,0 +1,12 @@
+{
+  "nombre": "E3_aplauso_sin_persona",
+  "duracion": 60,
+  "incidentes": [
+    {
+      "inicio": 20,
+      "fin": 26,
+      "severidad": "MEDIA",
+      "descripcion": "Aplausos desde fuera del encuadre, sin persona visible"
+    }
+  ]
+}
