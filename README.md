@@ -27,6 +27,10 @@ Cada ejecucion genera ademas un **reporte HTML** (`resultados/reporte.html`; en 
 Grabaciones reales: ver **docs/GUIA_ESCENARIOS.md** (que grabar, como anotarlo, como correrlo).
 Nube: abrir **notebooks/MiniSOC_Colab.ipynb** en Google Colab (no hay camara en Colab, solo se procesan archivos).
 
+**Pruebas automaticas** (sin camara ni microfono): `python -m unittest pruebas.test_reglas -v` (24 pruebas: reglas R1-R4,
+persistencia, enfriamiento, respuesta, metricas, anotaciones y una guarda de regresion del escenario simulado).
+Prueba de YOLO real (requiere `pip install ultralytics`): `python -m pruebas.prueba_yolo_real`.
+
 Cada modulo se prueba por separado: `python -m minisoc.detector_visual`, `...detector_audio`,
 `...fusion`, `...respuesta`, `...registro`, `...metricas`, `...reporte`, `...barrido`, `...anotaciones`.
 
@@ -80,7 +84,7 @@ devuelve una lista de `Evento` en `leer_eventos(t)`.
 | Flujo simulado, reglas, respuesta, registro, metricas, anotaciones, lote | Probado (simulado y con datos sinteticos) |
 | `DetectorAudioArchivo` | Probado con audio sintetico; **falta validar con grabaciones reales** |
 | `DetectorVisualVideo`: lectura de video y busqueda de cuadros | Probado con video sintetico |
-| **Llamada a YOLO** (`DetectorVisualVideo`, `DetectorVisualYOLO`) | **SIN PROBAR en el pipeline**; el prototipo de `prototipo_vision/` si corre YOLO con camara real (misma llamada) |
+| **Llamada a YOLO** (`DetectorVisualVideo`, `DetectorVisualYOLO`) | Probada con el modelo `prototipo_vision/yolov8n.pt` sobre fotos de muestra (`python -m pruebas.prueba_yolo_real`: 0, 2 y 4 personas bien contadas, regla R2 disparada). **Falta probarla con grabaciones propias y la camara real** |
 | `DetectorAudioReal` (microfono en vivo) | **SIN PROBAR** |
 | `notebooks/MiniSOC_Colab.ipynb` | **SIN PROBAR en Colab** (el contenido esta validado, la ejecucion no) |
 
