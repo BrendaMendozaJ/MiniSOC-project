@@ -14,6 +14,7 @@ from .fusion import MotorCorrelacion
 from .metricas import Metricas
 from .nucleo import MiniSOC
 from .registro import Registro
+from .reporte import ReporteHTML
 from .respuesta import Respuesta
 from .utilidades import guardar_txt
 
@@ -107,6 +108,9 @@ class EvaluadorEscenario:
             Metricas.linea_tiempo(anot, alertas, "linea_tiempo.png", self.carpeta)
         else:
             resumen.append("(Sin anotaciones: no se calcularon metricas contra verdad-terreno)")
+        ReporteHTML(f"Mini-SOC: escenario {self.nombre}").generar(
+            soc, duracion, anot.incidentes if anot else None, resultado["metricas"], carpeta=self.carpeta)
+        resultado["reporte"] = os.path.join(os.path.basename(self.carpeta), "reporte.html")
         print("\n".join(resumen))
         guardar_txt("resumen.txt", resumen, self.carpeta)
         return resultado

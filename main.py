@@ -15,6 +15,7 @@ from minisoc.fusion import MotorCorrelacion
 from minisoc.metricas import Metricas
 from minisoc.nucleo import MiniSOC
 from minisoc.registro import Registro
+from minisoc.reporte import ReporteHTML
 from minisoc.respuesta import Respuesta
 from minisoc.simulacion import Escenario
 from minisoc.utilidades import AVISO_SIMULADO, guardar_txt
@@ -44,13 +45,17 @@ class AplicacionMiniSOC:
 
         resumen = [f"Alertas emitidas: {len(alertas)}",
                    f"Eventos registrados: {len(soc.eventos)}"]
+        r = None
         if esc is not None:
             r = Metricas(esc.incidentes).evaluar(alertas)
             resumen = [AVISO_SIMULADO] + resumen + Metricas.a_lineas(r)
             Metricas.linea_tiempo(esc, alertas)
+        titulo = "Mini-SOC: ejecucion simulada" if self.simulado else "Mini-SOC: ejecucion en vivo"
+        ReporteHTML(titulo, simulado=self.simulado).generar(
+            soc, self.segundos, esc.incidentes if esc else None, r)
         print("\n" + "\n".join(resumen))
         guardar_txt("resumen_ejecucion.txt", resumen)
-        print("\nResultados guardados en la carpeta resultados/")
+        print("\nResultados guardados en la carpeta resultados/ (abre resultados/reporte.html en el navegador)")
 
 
 if __name__ == "__main__":

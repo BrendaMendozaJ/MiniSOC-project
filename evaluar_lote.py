@@ -1,6 +1,6 @@
 """Evalua TODOS los escenarios grabados de una carpeta y junta las metricas en un resumen global.
 
-Estructura esperada de la carpeta de datos (ver GUIA_ESCENARIOS.md):
+Estructura esperada de la carpeta de datos (ver docs/GUIA_ESCENARIOS.md):
     datos/
       calibracion.wav            (o .m4a/.mov: se convierte solo con ffmpeg)
       E1_sin_eventos.mp4  +  E1_sin_eventos.json
@@ -17,6 +17,7 @@ import os
 import matplotlib.pyplot as plt
 
 from minisoc.evaluacion import EXTENSIONES_VIDEO, EvaluadorEscenario, convertir_a_wav
+from minisoc.reporte import ReporteHTML
 from minisoc.utilidades import guardar_figura, guardar_txt
 
 
@@ -101,6 +102,7 @@ class EvaluadorLote:
             lineas.append(f"Latencia visual media (promedio de escenarios): {sum(latencias) / len(latencias):.0f} ms")
         print("\n" + "\n".join(lineas))
         guardar_txt("evaluacion_global.txt", lineas, self.carpeta_resultados)
+        ReporteHTML.indice_global(self.resultados, lineas, self.carpeta_resultados)
         if nombres:
             fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4))
             x = range(len(nombres))
