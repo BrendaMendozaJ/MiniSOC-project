@@ -62,7 +62,7 @@ def normalizar_video(ruta, fps=10, forzar=False):
 class EvaluadorEscenario:
     def __init__(self, nombre, video=None, audio=None, anotaciones=None, audio_calibracion=None,
                  calibracion_s=20.0, carpeta="resultados", paso=0.5, modelo="yolo11n.pt",
-                 clase_visual=DetectorVisualVideo):
+                 clase_visual=DetectorVisualVideo, dispositivo=None, media_precision=False):
         if video is None and audio is None:
             raise ValueError("Se necesita al menos un video o un audio.")
         self.nombre = nombre
@@ -75,6 +75,8 @@ class EvaluadorEscenario:
         self.paso = paso
         self.modelo = modelo
         self.clase_visual = clase_visual  # se puede reemplazar en pruebas
+        self.dispositivo = dispositivo            # solo Jetson/GPU: None = automatico
+        self.media_precision = media_precision
 
     def _duracion(self, anot, video):
         if anot is not None and anot.duracion:
@@ -102,7 +104,12 @@ class EvaluadorEscenario:
         detectores = []
         visual = None
         if video:
-            visual = self.clase_visual(video, self.modelo)
+            extra = {}                    # solo se pasan si se pidieron (asi las clases de prueba no cambian)
+            if self.dispositivo is not None:
+                extra["dispositivo"] = self.dispositivo
+            if self.media_precision:
+                extra["media_precision"] = True
+            visual = self.clase_visual(video, self.modelo, **extra)
             detectores.append(visual)
         if self.audio:
             detectores.append(DetectorAudioArchivo(self.audio, self.audio_calibracion, self.calibracion_s))

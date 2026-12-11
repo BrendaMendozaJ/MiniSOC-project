@@ -23,13 +23,16 @@ from minisoc.utilidades import guardar_figura, guardar_txt
 
 class EvaluadorLote:
     def __init__(self, carpeta_datos, carpeta_resultados="resultados", audio_calibracion=None,
-                 calibracion_s=20.0, modelo="yolo11n.pt", clase_visual=None):
+                 calibracion_s=20.0, modelo="yolo11n.pt", clase_visual=None, dispositivo=None,
+                 media_precision=False):
         self.carpeta_datos = carpeta_datos
         self.carpeta_resultados = carpeta_resultados
         self.audio_calibracion = audio_calibracion
         self.calibracion_s = calibracion_s
         self.modelo = modelo
         self.clase_visual = clase_visual
+        self.dispositivo = dispositivo            # solo Jetson/GPU: None = automatico
+        self.media_precision = media_precision
         self.resultados = []
 
     def _buscar_video(self, base):
@@ -63,6 +66,7 @@ class EvaluadorLote:
         if not escenarios:
             raise SystemExit(f"No se encontraron escenarios (.json + video/audio) en '{self.carpeta_datos}'.")
         extra = {"clase_visual": self.clase_visual} if self.clase_visual else {}
+        extra.update(dispositivo=self.dispositivo, media_precision=self.media_precision)
         for base, video, wav, json_ruta in escenarios:
             ev = EvaluadorEscenario(base, video=video, audio=wav, anotaciones=json_ruta,
                                     audio_calibracion=cal, calibracion_s=self.calibracion_s,
@@ -128,7 +132,12 @@ if __name__ == "__main__":
                              "los primeros --calibracion-s segundos de cada audio")
     parser.add_argument("--calibracion-s", type=float, default=20.0)
     parser.add_argument("--modelo", default="yolo11n.pt")
-    parser.add_argument("--resultados", default="resultados")
+    parser.add_argument("--resultados", default="resultados",
+                        help="en la Jetson usar otra carpeta (p. ej. resultados_jetson/evaluacion) para no pisar "
+                             "los resultados de las laptops")
+    parser.add_argument("--dispositivo", default=None, help="cpu o 0 (GPU); por defecto automatico")
+    parser.add_argument("--fp16", action="store_true", help="YOLO en media precision (solo GPU)")
     args = parser.parse_args()
+    disp = int(args.dispositivo) if args.dispositivo and args.dispositivo.isdigit() else args.dispositivo
     EvaluadorLote(args.carpeta, args.resultados, args.audio_calibracion,
-                  args.calibracion_s, args.modelo).ejecutar()
+                  args.calibracion_s, args.modelo, dispositivo=disp, media_precision=args.fp16).ejecutar()

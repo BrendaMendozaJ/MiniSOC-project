@@ -154,7 +154,8 @@ class DetectorAudioReal(DetectorBase):
     """
     nombre = "microfono"
 
-    def __init__(self, segundos_calibracion=20, bloque_s=0.5, fs=16000):
+    def __init__(self, segundos_calibracion=20, bloque_s=0.5, fs=16000, dispositivo=None):
+        self.dispositivo = dispositivo   # indice o nombre del microfono (sounddevice); None = el predeterminado
         self.segundos_calibracion = segundos_calibracion
         self.bloque_s = bloque_s
         self.fs = fs
@@ -162,7 +163,8 @@ class DetectorAudioReal(DetectorBase):
         self._sd = None
 
     def _grabar_features(self):
-        audio = self._sd.rec(int(self.bloque_s * self.fs), samplerate=self.fs, channels=1, dtype="float32")
+        audio = self._sd.rec(int(self.bloque_s * self.fs), samplerate=self.fs, channels=1, dtype="float32",
+                           device=self.dispositivo)
         self._sd.wait()
         return caracteristicas_audio(audio[:, 0], self.fs)
 

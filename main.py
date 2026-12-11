@@ -24,10 +24,15 @@ from minisoc.utilidades import AVISO_SIMULADO, guardar_txt
 class AplicacionMiniSOC:
     """Arma el sistema segun el modo y guarda todos los resultados."""
 
-    def __init__(self, simulado: bool, segundos: float, modelo: str = "yolo11n.pt"):
+    def __init__(self, simulado: bool, segundos: float, modelo: str = "yolo11n.pt", dispositivo=None,
+                 media_precision=False, camara: int = 0, microfono=None):
         self.simulado = simulado
         self.segundos = segundos
         self.modelo = modelo
+        self.dispositivo = dispositivo
+        self.media_precision = media_precision
+        self.camara = camara
+        self.microfono = microfono
         self.registro = Registro()
 
     def ejecutar(self):
@@ -37,7 +42,9 @@ class AplicacionMiniSOC:
             print(AVISO_SIMULADO)
         else:
             esc = None
-            detectores = [DetectorVisualYOLO(modelo=self.modelo), DetectorAudioReal()]
+            detectores = [DetectorVisualYOLO(indice_camara=self.camara, modelo=self.modelo,
+                                             dispositivo=self.dispositivo, media_precision=self.media_precision),
+                          DetectorAudioReal(dispositivo=self.microfono)]
 
         soc = MiniSOC(detectores, MotorCorrelacion(), Respuesta(sonar=not self.simulado), self.registro)
         alertas = soc.ejecutar(self.segundos, tiempo_real=not self.simulado)
@@ -71,13 +78,26 @@ if __name__ == "__main__":
     parser.add_argument("--audio-calibracion", default=None)
     parser.add_argument("--calibracion-s", type=float, default=20.0)
     parser.add_argument("--modelo", default="yolo11n.pt")
+    parser.add_argument("--dispositivo", default=None,
+                        help="donde corre YOLO: cpu o 0 (GPU, p. ej. en la Jetson). Por defecto: automatico")
+    parser.add_argument("--fp16", action="store_true", help="YOLO en media precision (solo GPU)")
+    parser.add_argument("--camara", type=int, default=0, help="indice de la camara (modo --real)")
+    parser.add_argument("--microfono", default=None,
+                        help="indice o nombre del microfono (modo --real); ver python -m sounddevice")
     parser.add_argument("--nombre", default="escenario")
     parser.add_argument("--resultados", default="resultados")
     args = parser.parse_args()
+    if args.dispositivo is not None and args.dispositivo.isdigit():
+        args.dispositivo = int(args.dispositivo)
+    if isinstance(args.microfono, str) and args.microfono.isdigit():
+        args.microfono = int(args.microfono)
     if args.archivos:
         audio = convertir_a_wav(args.audio) if args.audio else None
         cal = convertir_a_wav(args.audio_calibracion) if args.audio_calibracion else None
         EvaluadorEscenario(args.nombre, args.video, audio, args.anotaciones, cal, args.calibracion_s,
-                           args.resultados, modelo=args.modelo).ejecutar()
+                           args.resultados, modelo=args.modelo, dispositivo=args.dispositivo,
+                           media_precision=args.fp16).ejecutar()
     else:
-        AplicacionMiniSOC(simulado=not args.real, segundos=args.segundos, modelo=args.modelo).ejecutar()
+        AplicacionMiniSOC(simulado=not args.real, segundos=args.segundos, modelo=args.modelo,
+                          dispositivo=args.dispositivo, media_precision=args.fp16, camara=args.camara,
+                          microfono=args.microfono).ejecutar()

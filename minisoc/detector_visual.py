@@ -60,6 +60,18 @@ class DetectorVisualSimulado(DetectorBase):
         guardar_figura(fig, "demo_detector_visual.png")
 
 
+def opciones_inferencia(dispositivo=None, media_precision=False):
+    """Argumentos extra para la llamada a YOLO. Sin opciones devuelve {} y Ultralytics decide solo
+    (usa la GPU si PyTorch la ve). En la Jetson sirve para comparar CPU (dispositivo="cpu") contra
+    GPU (dispositivo=0) y probar FP16 (media_precision=True; solo en GPU)."""
+    op = {}
+    if dispositivo is not None:
+        op["device"] = dispositivo
+    if media_precision:
+        op["half"] = True
+    return op
+
+
 class DetectorVisualYOLO(DetectorBase):
     """Camara real + YOLO. Probada con un video como fuente (fuente_video=...); falta probarla con la camara
     real. La Persona 1 debe medir FPS/latencia en su equipo.
@@ -70,11 +82,14 @@ class DetectorVisualYOLO(DetectorBase):
     """
     nombre = "camara"
 
-    def __init__(self, indice_camara=0, modelo="yolo11n.pt", confianza_min=0.4, fuente_video=None):
+    def __init__(self, indice_camara=0, modelo="yolo11n.pt", confianza_min=0.4, fuente_video=None,
+                 dispositivo=None, media_precision=False):
         self.indice = indice_camara
         self.modelo_ruta = modelo
         self.confianza_min = confianza_min
         self.fuente = fuente_video
+        self.dispositivo = dispositivo            # None = automatico; "cpu" o 0 (GPU) para forzarlo (Jetson)
+        self.media_precision = media_precision    # FP16 (solo tiene efecto en GPU)
         self.ultima_latencia_ms = 0.0
         self._cap = None
         self._modelo = None
@@ -86,7 +101,8 @@ class DetectorVisualYOLO(DetectorBase):
         import numpy as np
 
         self._modelo = YOLO(self.modelo_ruta)
-        self._modelo(np.zeros((480, 640, 3), dtype=np.uint8), verbose=False)  # calentamiento (1a inferencia lenta)
+        self._modelo(np.zeros((480, 640, 3), dtype=np.uint8), verbose=False,
+                     **opciones_inferencia(self.dispositivo, self.media_precision))  # calentamiento (1a inferencia lenta)
         self._cap = cv2.VideoCapture(self.fuente if self.fuente is not None else self.indice)
         if not self._cap.isOpened():
             raise RuntimeError("No se pudo abrir la camara/video. Revisa permisos del sistema.")
@@ -96,7 +112,8 @@ class DetectorVisualYOLO(DetectorBase):
         if not ok:
             return []
         t0 = time.perf_counter()
-        res = self._modelo(frame, verbose=False, classes=[0], conf=self.confianza_min)[0]  # clase 0 = persona
+        res = self._modelo(frame, verbose=False, classes=[0], conf=self.confianza_min,
+                           **opciones_inferencia(self.dispositivo, self.media_precision))[0]  # clase 0 = persona
         self.ultima_latencia_ms = (time.perf_counter() - t0) * 1000
         n = len(res.boxes)
         if n == 0:
@@ -117,10 +134,13 @@ class DetectorVisualVideo(DetectorBase):
     """
     nombre = "camara_video"
 
-    def __init__(self, ruta_video, modelo="yolo11n.pt", confianza_min=0.4):
+    def __init__(self, ruta_video, modelo="yolo11n.pt", confianza_min=0.4, dispositivo=None,
+                 media_precision=False):
         self.ruta = ruta_video
         self.modelo_ruta = modelo
         self.confianza_min = confianza_min
+        self.dispositivo = dispositivo            # None = automatico; "cpu" o 0 (GPU) para forzarlo (Jetson)
+        self.media_precision = media_precision    # FP16 (solo tiene efecto en GPU)
         self.latencias_ms = []
         self.fps_video = None
         self.duracion_s = None
@@ -134,7 +154,8 @@ class DetectorVisualVideo(DetectorBase):
 
     def _contar_personas(self, frame):
         """Devuelve (numero_de_personas, confianza_media). Se puede reemplazar en pruebas."""
-        res = self._modelo(frame, verbose=False, classes=[0], conf=self.confianza_min)[0]  # 0 = persona
+        res = self._modelo(frame, verbose=False, classes=[0], conf=self.confianza_min,
+                           **opciones_inferencia(self.dispositivo, self.media_precision))[0]  # 0 = persona
         n = len(res.boxes)
         return n, (float(res.boxes.conf.mean()) if n else 0.0)
 
