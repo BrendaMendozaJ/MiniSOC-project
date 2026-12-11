@@ -1,0 +1,9 @@
+ESCENARIO: E1_sin_eventos
+Duracion analizada: 40.0 s
+Alertas emitidas: 0 | eventos: 0
+Latencia de deteccion visual: media 84 ms, maxima 106 ms
+METRICAS DE DESEMPENO
+Incidentes: 0 | detectados: 0
+Recall: n/d | Precision (por incidente): n/d
+MTTD (tiempo medio de deteccion): n/d
+Falsas alarmas (MEDIA/ALTA fuera de incidentes): 0

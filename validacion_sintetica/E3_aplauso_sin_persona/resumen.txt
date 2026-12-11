@@ -1,0 +1,11 @@
+ESCENARIO: E3_aplauso_sin_persona
+Duracion analizada: 40.0 s
+Alertas emitidas: 1 | eventos: 13
+Latencia de deteccion visual: media 83 ms, maxima 98 ms
+METRICAS DE DESEMPENO
+Incidentes: 1 | detectados: 1
+Recall: 100% | Precision (por incidente): 100%
+MTTD (tiempo medio de deteccion): 1.00 s
+Falsas alarmas (MEDIA/ALTA fuera de incidentes): 0
+Detalle por incidente:
+  [15-21s] esperado >= MEDIA: detectado en +1.0 s

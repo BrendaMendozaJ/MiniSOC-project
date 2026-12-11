@@ -1,0 +1,15 @@
+[  12.50s] EVENTO  microfono/sonido_anomalo conf=0.67 {'rms': 0.0099}
+[  15.50s] EVENTO  microfono/sonido_anomalo conf=0.95 {'rms': 0.1485}
+[  16.00s] EVENTO  microfono/sonido_anomalo conf=0.95 {'rms': 0.1478}
+[  16.00s] ALERTA  MEDIA (R3) Sonido anomalo sin presencia visible
+[  16.00s]   RESPUESTA: registrar, notificar
+[  16.50s] EVENTO  microfono/sonido_anomalo conf=0.94 {'rms': 0.1437}
+[  17.00s] EVENTO  microfono/sonido_anomalo conf=0.95 {'rms': 0.1489}
+[  17.50s] EVENTO  microfono/sonido_anomalo conf=0.94 {'rms': 0.1474}
+[  18.00s] EVENTO  microfono/sonido_anomalo conf=0.94 {'rms': 0.1471}
+[  18.50s] EVENTO  microfono/sonido_anomalo conf=0.94 {'rms': 0.146}
+[  19.00s] EVENTO  microfono/sonido_anomalo conf=0.95 {'rms': 0.148}
+[  19.50s] EVENTO  microfono/sonido_anomalo conf=0.94 {'rms': 0.1462}
+[  20.00s] EVENTO  microfono/sonido_anomalo conf=0.94 {'rms': 0.1455}
+[  20.50s] EVENTO  microfono/sonido_anomalo conf=0.95 {'rms': 0.148}
+[  21.00s] EVENTO  microfono/sonido_anomalo conf=0.95 {'rms': 0.1483}

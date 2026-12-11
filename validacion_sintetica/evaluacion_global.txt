@@ -1,0 +1,13 @@
+EVALUACION GLOBAL DEL MINI-SOC
+Escenarios evaluados: 5
+
+E1_sin_eventos: incidentes 0/0, falsas alarmas 0
+E2_persona_sola: incidentes 0/0, falsas alarmas 0
+E3_aplauso_sin_persona: incidentes 1/1, falsas alarmas 0
+E4_persona_y_aplauso: incidentes 1/1, falsas alarmas 0
+E5_dos_personas: incidentes 1/1, falsas alarmas 0
+
+Incidentes totales: 3 | detectados: 3 | recall: 100%
+Falsas alarmas totales: 0 | precision (por incidente): 100%
+MTTD global: 0.67 s
+Latencia visual media (promedio de escenarios): 85 ms

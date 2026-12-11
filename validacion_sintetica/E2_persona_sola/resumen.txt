@@ -1,0 +1,9 @@
+ESCENARIO: E2_persona_sola
+Duracion analizada: 40.0 s
+Alertas emitidas: 1 | eventos: 55
+Latencia de deteccion visual: media 86 ms, maxima 207 ms
+METRICAS DE DESEMPENO
+Incidentes: 0 | detectados: 0
+Recall: n/d | Precision (por incidente): n/d
+MTTD (tiempo medio de deteccion): n/d
+Falsas alarmas (MEDIA/ALTA fuera de incidentes): 0

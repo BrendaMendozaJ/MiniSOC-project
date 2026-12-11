@@ -1,0 +1,13 @@
+*** ENSAYO CON FOTOS DE MUESTRA Y AUDIO SINTETICO: valida la cadena, NO son resultados del proyecto ***
+Modelo: prototipo_vision/yolov8n.pt
+
+VERIFICACION POR ESCENARIO
+E1_sin_eventos: detectados 0/0, falsas alarmas 0  -> OK
+E2_persona_sola: detectados 0/0, falsas alarmas 0  -> OK
+E3_aplauso_sin_persona: detectados 1/1, falsas alarmas 0  -> OK
+E4_persona_y_aplauso: detectados 1/1, falsas alarmas 0  -> OK
+E5_dos_personas: detectados 1/1, falsas alarmas 0  -> OK
+
+Barrido de parametros generado: barrido.txt / .csv / .png / _2d.png
+
+RESULTADO: OK
