@@ -12,7 +12,7 @@ Carpeta `PC5-X_MendozaJB` (X = aula) con:
 Comprimir como `MendozaJ.rar` y subir al Aula Virtual.
 
 ## Antes de entregar (pendientes humanos)
-- [ ] Completar en el informe los textos resaltados en amarillo (motivo de no usar la Jetson, aporte de Dulce, enlace del repositorio, foto del montaje).
+- [ ] Completar en el informe los textos resaltados en amarillo (aporte de Dulce, enlace del repositorio, foto del montaje).
 - [ ] Confirmar con el docente si la entrega es por integrante (el enunciado dice "por cada uno de los integrantes").
 - [ ] Repositorio en modo privado (hay fotos de integrantes en `prototipo_vision/evidencias/`).
 - [ ] Probar `python -m unittest pruebas.test_reglas pruebas.test_video -v`.
@@ -21,4 +21,4 @@ Comprimir como `MendozaJ.rar` y subir al Aula Virtual.
 ## Qué es real y qué es sintético
 - Real: pruebas del 9-dic con cámara y micrófono (`prototipo_vision/`), 207 eventos en 7 sesiones, sin anotaciones.
 - Sintético: `validacion_sintetica/` (ver su README).
-- No hecho: evaluación con grabaciones reales anotadas, modo en vivo del núcleo, Jetson Orin Nano.
+- No hecho: evaluación con grabaciones reales anotadas y modo en vivo del núcleo.
