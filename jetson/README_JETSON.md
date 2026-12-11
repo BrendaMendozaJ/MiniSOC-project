@@ -133,6 +133,18 @@ Ajusten `--camara` y `--microfono` a los numeros reales. Este modo **no tiene re
 informe actual dice que las metricas son de grabaciones. Si lo usan, reporten solo lo que observen (por ejemplo,
 que las alertas aparecen y con que retraso), y marquen que no hay verdad-terreno.
 
+### Vista en pantalla (ver la camara con YOLO mientras se prueba)
+
+```bash
+python jetson/vista_en_vivo.py --guiada
+```
+
+Muestra la camara en la pantalla de la Jetson con las cajas de YOLO, el nivel de sonido, el nivel de severidad y las
+alertas. Detecta sola la camara y el microfono. Teclas: `q` salir, `s` captura (se guarda en `~/capturas_minisoc/`,
+fuera del repositorio), `e` entra una persona, `x` sale, `a` aplauso (marcas del operador, a modo de verdad-terreno
+aproximada). Guarda `resultados_jetson/vista/` con el registro, las marcas y la latencia de YOLO medida. Si no abre la
+ventana: ejecutar desde la pantalla de la Jetson (no por SSH), `sudo apt install -y libxcb-xinerama0`, o `export DISPLAY=:0`.
+
 ## 7. Que guardar para el informe y la exposicion
 
 - `info_jetson.txt` y fotos del montaje (Jetson, camara, microfono, monitor) con el consentimiento de quien salga.
