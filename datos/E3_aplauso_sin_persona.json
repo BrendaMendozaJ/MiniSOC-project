@@ -3,7 +3,7 @@
   "duracion": 60,
   "incidentes": [
     {
-      "inicio": 20,
+      "inicio": 21,
       "fin": 26,
       "severidad": "MEDIA",
       "descripcion": "Aplausos desde fuera del encuadre, sin persona visible"

@@ -1,0 +1,44 @@
+barrido,valor,incidentes,detectados,recall,falsas_alarmas,mttd_s
+min_persistencia,1,2,2,1.0,0,1.0
+min_persistencia,2,2,2,1.0,0,1.5
+min_persistencia,3,2,2,1.0,0,2.0
+min_persistencia,4,2,2,1.0,0,2.5
+ventana_persistencia,0.5,2,2,1.0,0,1.5
+ventana_persistencia,1.0,2,2,1.0,0,1.5
+ventana_persistencia,1.5,2,2,1.0,0,1.5
+ventana_persistencia,2.0,2,2,1.0,0,1.5
+ventana_persistencia,3.0,2,2,1.0,0,1.5
+ventana_persona,1.0,2,2,1.0,0,1.5
+ventana_persona,2.0,2,2,1.0,0,1.5
+ventana_persona,3.0,2,2,1.0,0,1.5
+ventana_persona,4.0,2,2,1.0,0,1.5
+ventana_persona,5.0,2,2,1.0,0,1.5
+ventana_sonido,1.0,2,2,1.0,0,1.5
+ventana_sonido,2.0,2,2,1.0,0,1.5
+ventana_sonido,3.0,2,2,1.0,0,1.5
+ventana_sonido,4.0,2,2,1.0,0,1.5
+ventana_sonido,6.0,2,2,1.0,0,1.5
+enfriamiento,2.0,2,2,1.0,0,1.5
+enfriamiento,5.0,2,2,1.0,0,1.5
+enfriamiento,8.0,2,2,1.0,0,1.5
+enfriamiento,12.0,2,2,1.0,0,1.5
+2D persistencia x ventana,1 x 0.5,2,2,1.0,0,1.0
+2D persistencia x ventana,1 x 1,2,2,1.0,0,1.0
+2D persistencia x ventana,1 x 1.5,2,2,1.0,0,1.0
+2D persistencia x ventana,1 x 2,2,2,1.0,0,1.0
+2D persistencia x ventana,1 x 3,2,2,1.0,0,1.0
+2D persistencia x ventana,2 x 0.5,2,2,1.0,0,1.5
+2D persistencia x ventana,2 x 1,2,2,1.0,0,1.5
+2D persistencia x ventana,2 x 1.5,2,2,1.0,0,1.5
+2D persistencia x ventana,2 x 2,2,2,1.0,0,1.5
+2D persistencia x ventana,2 x 3,2,2,1.0,0,1.5
+2D persistencia x ventana,3 x 0.5,2,0,0.0,0,
+2D persistencia x ventana,3 x 1,2,2,1.0,0,2.0
+2D persistencia x ventana,3 x 1.5,2,2,1.0,0,2.0
+2D persistencia x ventana,3 x 2,2,2,1.0,0,2.0
+2D persistencia x ventana,3 x 3,2,2,1.0,0,2.0
+2D persistencia x ventana,4 x 0.5,2,0,0.0,0,
+2D persistencia x ventana,4 x 1,2,0,0.0,0,
+2D persistencia x ventana,4 x 1.5,2,2,1.0,0,2.5
+2D persistencia x ventana,4 x 2,2,2,1.0,0,2.5
+2D persistencia x ventana,4 x 3,2,2,1.0,0,2.5

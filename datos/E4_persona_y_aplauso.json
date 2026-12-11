@@ -3,8 +3,8 @@
   "duracion": 60,
   "incidentes": [
     {
-      "inicio": 25,
-      "fin": 31,
+      "inicio": 20,
+      "fin": 25,
       "severidad": "ALTA",
       "descripcion": "Persona visible mas aplausos"
     }

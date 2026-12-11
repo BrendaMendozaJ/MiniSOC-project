@@ -2,5 +2,5 @@
   "nombre": "E2_persona_sola",
   "duracion": 60,
   "incidentes": [],
-  "nota": "Una persona entra a los ~10 s y sale a los ~45 s, en silencio (solo alerta BAJA, no es incidente)"
+  "nota": "Una persona entra a los ~11 s y sale a los ~46 s, en silencio (solo alerta BAJA, no es incidente)"
 }

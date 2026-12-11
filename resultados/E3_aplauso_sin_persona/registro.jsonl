@@ -1,0 +1,10 @@
+{"t": 22.5, "fuente": "microfono", "tipo": "sonido_anomalo", "confianza": 0.72, "datos": {"rms": 0.0126}}
+{"t": 23.0, "fuente": "microfono", "tipo": "sonido_anomalo", "confianza": 0.73, "datos": {"rms": 0.0164}}
+{"t": 23.5, "fuente": "microfono", "tipo": "sonido_anomalo", "confianza": 0.74, "datos": {"rms": 0.0197}}
+{"t": 24.0, "fuente": "microfono", "tipo": "sonido_anomalo", "confianza": 0.73, "datos": {"rms": 0.0159}}
+{"t": 24.5, "fuente": "microfono", "tipo": "sonido_anomalo", "confianza": 0.75, "datos": {"rms": 0.0276}}
+{"t": 25.0, "fuente": "microfono", "tipo": "sonido_anomalo", "confianza": 0.72, "datos": {"rms": 0.0137}}
+{"t": 25.5, "fuente": "microfono", "tipo": "sonido_anomalo", "confianza": 0.74, "datos": {"rms": 0.0243}}
+{"t": 26.0, "fuente": "microfono", "tipo": "sonido_anomalo", "confianza": 0.73, "datos": {"rms": 0.0175}}
+{"t": 26.5, "fuente": "microfono", "tipo": "sonido_anomalo", "confianza": 0.73, "datos": {"rms": 0.0171}}
+{"t": 27.0, "fuente": "microfono", "tipo": "sonido_anomalo", "confianza": 0.73, "datos": {"rms": 0.0169}}

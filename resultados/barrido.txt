@@ -1,0 +1,47 @@
+BARRIDO DE PARAMETROS DEL MOTOR DE CORRELACION
+Escenarios: 4 | incidentes anotados: 2
+Se varia un parametro a la vez; los demas quedan en su valor por defecto (ventana_persona=2, ventana_sonido=3, enfriamiento=5, min_persistencia=2, ventana_persistencia=1.5).
+
+min_persistencia  (por defecto = 2)
+     valor | detectados | falsas alarmas |    MTTD
+         1 |     2/2    |              0 |  1.00 s  <- mejor en estos datos
+         2 |     2/2    |              0 |  1.50 s  <- por defecto
+         3 |     2/2    |              0 |  2.00 s
+         4 |     2/2    |              0 |  2.50 s
+
+ventana_persistencia  (por defecto = 1.5)
+     valor | detectados | falsas alarmas |    MTTD
+       0.5 |     2/2    |              0 |  1.50 s
+         1 |     2/2    |              0 |  1.50 s
+       1.5 |     2/2    |              0 |  1.50 s  <- por defecto  <- mejor en estos datos
+         2 |     2/2    |              0 |  1.50 s
+         3 |     2/2    |              0 |  1.50 s
+
+ventana_persona  (por defecto = 2)
+     valor | detectados | falsas alarmas |    MTTD
+         1 |     2/2    |              0 |  1.50 s
+         2 |     2/2    |              0 |  1.50 s  <- por defecto  <- mejor en estos datos
+         3 |     2/2    |              0 |  1.50 s
+         4 |     2/2    |              0 |  1.50 s
+         5 |     2/2    |              0 |  1.50 s
+
+ventana_sonido  (por defecto = 3)
+     valor | detectados | falsas alarmas |    MTTD
+         1 |     2/2    |              0 |  1.50 s
+         2 |     2/2    |              0 |  1.50 s
+         3 |     2/2    |              0 |  1.50 s  <- por defecto  <- mejor en estos datos
+         4 |     2/2    |              0 |  1.50 s
+         6 |     2/2    |              0 |  1.50 s
+
+enfriamiento  (por defecto = 5)
+     valor | detectados | falsas alarmas |    MTTD
+         2 |     2/2    |              0 |  1.50 s
+         5 |     2/2    |              0 |  1.50 s  <- por defecto  <- mejor en estos datos
+         8 |     2/2    |              0 |  1.50 s
+        12 |     2/2    |              0 |  1.50 s
+
+LECTURA DEL RESULTADO
+- Si el valor por defecto ya es el mejor, no hay razon para cambiarlo.
+- Un parametro cuyo cambio no altera nada es poco sensible: se puede dejar como esta.
+- Con pocos escenarios, el 'mejor' puede ser casualidad: no lo presenten como rendimiento esperado.
+- En barrido_2d.png, si ventana_persistencia < (min_persistencia - 1) x 0.5 s es imposible juntar las repeticiones exigidas: ahi la caida de detecciones es por construccion, no un hallazgo.
