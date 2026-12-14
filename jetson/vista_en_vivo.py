@@ -131,6 +131,51 @@ class HiloAudio(threading.Thread):
         return sacados
 
 
+class LectorTeclado(threading.Thread):
+    """Lee teclas de la TERMINAL sin Enter (si la ventana de la camara no recibe el teclado, sirve la terminal).
+    Solo actua si la entrada es una terminal real; si no, no hace nada."""
+
+    def __init__(self):
+        super().__init__(daemon=True)
+        self.cola = collections.deque()
+        self.parar = threading.Event()
+        self.activo = False
+
+    def run(self):
+        try:
+            import select
+            import termios
+            import tty
+            if not sys.stdin.isatty():
+                return
+            fd = sys.stdin.fileno()
+            viejo = termios.tcgetattr(fd)
+        except (ImportError, OSError, ValueError):
+            return
+        try:
+            tty.setcbreak(fd)
+            self.activo = True
+            while not self.parar.is_set():
+                listos, _, _ = select.select([fd], [], [], 0.1)
+                if listos:
+                    datos = os.read(fd, 32)        # os.read (no sys.stdin.read): sin bufer de Python que esconda teclas
+                    for ch in datos.decode("utf-8", "ignore"):
+                        self.cola.append(ch)
+        finally:
+            termios.tcsetattr(fd, termios.TCSADRAIN, viejo)
+
+    def sacar(self):
+        out = []
+        while self.cola:
+            out.append(self.cola.popleft())
+        return out
+
+    def detener(self):
+        self.parar.set()
+        if self.is_alive():
+            self.join(timeout=1.0)
+
+
 class VistaEnVivo:
     def __init__(self, camara=0, modelo="prototipo_vision/yolov8n.pt", dispositivo=None, media_precision=False,
                  microfono=None, segundos=0, carpeta="resultados_jetson/vista", grabar=False, guiada=False,
@@ -220,6 +265,9 @@ class VistaEnVivo:
         hilo.start()
         motor, registro, respuesta = MotorCorrelacion(), Registro(), Respuesta(sonar=False)
         escritor, ultimo_paso, marca, t_marca = None, None, "", 0.0
+        lector = LectorTeclado()
+        if self.mostrar:
+            lector.start()
         instantes = collections.deque(maxlen=30)
         n = 0
         try:
@@ -270,18 +318,27 @@ class VistaEnVivo:
                     except cv2.error as ex:
                         raise RuntimeError("No se pudo abrir la ventana. Ejecuten desde la pantalla de la Jetson "
                                            "(o con export DISPLAY=:0) y con opencv-python (no 'headless').") from ex
-                    tecla = cv2.waitKey(1) & 0xFF
-                    if tecla == ord("q"):
+                    teclas = [cv2.waitKey(1) & 0xFF] + [ord(c.lower()) for c in lector.sacar() if ord(c) < 256]
+                    salir = False
+                    for tecla in teclas:
+                        if tecla == ord("q"):
+                            salir = True
+                        elif tecla == ord("s"):
+                            ruta = os.path.join(self.carpeta_capturas, time.strftime("captura_%Y%m%d_%H%M%S.jpg"))
+                            cv2.imwrite(ruta, imagen)
+                            print(f"Captura guardada: {ruta}")
+                        elif tecla in TECLAS_MARCA:
+                            if calibrando:       # prueba de teclado: confirma que las teclas llegan, no se registra
+                                marca, t_marca = f"teclado OK: {chr(tecla)}", ahora
+                                print(f"teclado OK ({chr(tecla)}); aun calibrando, esta prueba no se registra")
+                            else:
+                                marca, t_marca = TECLAS_MARCA[tecla], ahora
+                                self.marcas.append((round(t, 2), marca))
+                                print(f"[{t:7.2f}s] MARCA {marca}")
+                    if salir:
                         break
-                    if tecla == ord("s"):
-                        ruta = os.path.join(self.carpeta_capturas, time.strftime("captura_%Y%m%d_%H%M%S.jpg"))
-                        cv2.imwrite(ruta, imagen)
-                        print(f"Captura guardada: {ruta}")
-                    if tecla in TECLAS_MARCA and not calibrando:
-                        marca, t_marca = TECLAS_MARCA[tecla], ahora
-                        self.marcas.append((round(t, 2), marca))
-                        print(f"[{t:7.2f}s] MARCA {marca}")
         finally:
+            lector.detener()
             hilo.parar.set()
             cap.release()
             if escritor is not None:

@@ -36,8 +36,10 @@ if [ "${SOLO_ANALIZAR:-0}" != "1" ]; then
      30-40 s  la persona SALE y alguien aplaude           -> x (al salir), a (al aplaudir)
      40-50 s  ENTRAN 2 o 3 personas, sin hacer ruido      -> d  (prueba de R2)
  3. UNA persona maneja el teclado y pulsa la tecla EN EL MOMENTO REAL.
- 4. IMPORTANTE: antes de la primera tecla, haz CLIC sobre la ventana del video
-    (si el foco queda en la terminal las marcas NO se registran).
+ 4. LAS TECLAS: sirven en la ventana del video O en esta terminal (cualquiera con el foco).
+    Durante la calibracion (primeros 20 s) PRUEBEN una tecla: debe salir "teclado OK" en
+    la pantalla. Si no sale, hagan clic en la ventana (o en la terminal) y prueben otra vez.
+    Cada marca real debe mostrarse en pantalla como "marca: ..." (si no, no se registro).
  5. La corrida dura $SEG s tras calibrar. Con  q  se termina antes.
  6. No usen la tecla  s  (captura) con caras si van a subir algo a GitHub.
 =========================================================================

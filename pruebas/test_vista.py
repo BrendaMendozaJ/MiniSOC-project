@@ -5,10 +5,14 @@
 Usa un video sintetico como camara, un 'modelo' falso que cuenta manchas blancas y un microfono falso que
 da un sonido anomalo despues de unos segundos. Comprueba que corre, genera alertas y guarda los archivos.
 """
+import csv
 import os
+import subprocess
+import sys
 import tempfile
 import time
 import unittest
+from unittest import mock
 
 try:
     import cv2
@@ -81,6 +85,50 @@ class PruebasVista(unittest.TestCase):
                 self.assertTrue(os.path.exists(os.path.join(carpeta, nombre)), nombre)
             with open(os.path.join(carpeta, "resumen_vista.txt"), encoding="utf-8") as f:
                 self.assertIn("Latencia de YOLO", f.read())
+
+    def test_marcas_con_teclas_de_la_ventana(self):
+        """Simula teclas en la ventana: una durante la calibracion (solo prueba de teclado) y tres reales."""
+        with tempfile.TemporaryDirectory() as tmp:
+            video = os.path.join(tmp, "v.mp4")
+            out = cv2.VideoWriter(video, cv2.VideoWriter_fourcc(*"mp4v"), 10, (320, 240))
+            for _ in range(150):
+                out.write(np.full((240, 320, 3), 40, np.uint8))
+            out.release()
+            guion = {2: ord("e"), 50: ord("x"), 70: ord("a"), 90: ord("d")}
+            llamadas = {"n": 0}
+
+            def falsa_waitkey(_ms):
+                llamadas["n"] += 1
+                return guion.get(llamadas["n"], 255)
+
+            carpeta = os.path.join(tmp, "vista")
+            v = VistaEnVivo(video, "falso", None, False, None, 0, carpeta, mostrar=True,
+                            audio=_AudioFalso(), cargar_modelo=lambda: _modelo_falso)
+            v.carpeta_capturas = os.path.join(tmp, "caps")
+            with mock.patch.object(cv2, "imshow"), mock.patch.object(cv2, "destroyAllWindows"), \
+                    mock.patch.object(cv2, "waitKey", side_effect=falsa_waitkey):
+                v.ejecutar()
+            with open(os.path.join(carpeta, "marcas.csv"), encoding="utf-8", newline="") as f:
+                marcas = [fila["marca"] for fila in csv.DictReader(f)]
+            self.assertEqual(marcas, ["sale_persona", "aplauso", "dos_personas"])   # la 'e' fue prueba de teclado
+
+    @unittest.skipUnless(sys.platform != "win32", "requiere pty")
+    def test_lector_de_teclado_desde_una_terminal_real(self):
+        import pty
+        raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        maestro, esclavo = pty.openpty()
+        codigo = ("import sys,time; sys.path.insert(0, %r); from jetson.vista_en_vivo import LectorTeclado; "
+                  "l=LectorTeclado(); l.start(); t=time.time()\n"
+                  "while not l.activo and time.time()-t < 10: time.sleep(0.05)\n"
+                  "print('LISTO', flush=True); time.sleep(1.5); print('TECLAS=' + ''.join(l.sacar())); l.detener()"
+                  % raiz)
+        proc = subprocess.Popen([sys.executable, "-c", codigo], stdin=esclavo, stdout=subprocess.PIPE, text=True)
+        self.assertEqual(proc.stdout.readline().strip(), "LISTO")
+        os.write(maestro, b"ea")                         # dos teclas SIN Enter, ya en modo "una tecla"
+        salida, _ = proc.communicate(timeout=15)
+        os.close(maestro)
+        os.close(esclavo)
+        self.assertIn("TECLAS=ea", salida)
 
     def test_el_dibujo_no_falla_en_ningun_estado(self):
         v = VistaEnVivo(0, mostrar=False, audio=_AudioFalso(), cargar_modelo=lambda: _modelo_falso, guiada=True)
