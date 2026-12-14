@@ -194,6 +194,7 @@ class VistaEnVivo:
         self.cargar_modelo = cargar_modelo or self._cargar_yolo
         self.carpeta_capturas = os.path.join(os.path.expanduser("~"), "capturas_minisoc")
         self.marcas, self.alertas, self.latencias_ms = [], [], []
+        self.teclas_log = []          # TODAS las teclas recibidas (ventana o terminal), para diagnosticar
 
     def _cargar_yolo(self):
         from ultralytics import YOLO
@@ -318,7 +319,13 @@ class VistaEnVivo:
                     except cv2.error as ex:
                         raise RuntimeError("No se pudo abrir la ventana. Ejecuten desde la pantalla de la Jetson "
                                            "(o con export DISPLAY=:0) y con opencv-python (no 'headless').") from ex
-                    teclas = [cv2.waitKey(1) & 0xFF] + [ord(c.lower()) for c in lector.sacar() if ord(c) < 256]
+                    k_ventana = cv2.waitKey(1) & 0xFF
+                    k_terminal = [ord(c.lower()) for c in lector.sacar() if ord(c) < 256]
+                    if k_ventana != 255:
+                        self.teclas_log.append((-1.0 if t is None else round(t, 2), "ventana", k_ventana))
+                    for k in k_terminal:
+                        self.teclas_log.append((-1.0 if t is None else round(t, 2), "terminal", k))
+                    teclas = [k_ventana] + k_terminal
                     salir = False
                     for tecla in teclas:
                         if tecla == ord("q"):
@@ -338,6 +345,10 @@ class VistaEnVivo:
                     if salir:
                         break
         finally:
+            try:
+                self._guardar_teclas(lector.activo)
+            except OSError:
+                pass
             lector.detener()
             hilo.parar.set()
             cap.release()
@@ -349,6 +360,16 @@ class VistaEnVivo:
         registro.guardar("registro_vista", self.carpeta)
         self._guardar(registro)
         return self.alertas
+
+    def _guardar_teclas(self, lector_activo):
+        with open(os.path.join(self.carpeta, "teclas_debug.txt"), "w", encoding="utf-8") as f:
+            f.write("DIAGNOSTICO DE TECLAS (todas las que llego al programa)\n")
+            f.write(f"Lector de la terminal activo: {'si' if lector_activo else 'NO (entrada no es una terminal)'}\n")
+            f.write(f"Teclas recibidas: {len(self.teclas_log)} | marcas validas: {len(self.marcas)}\n")
+            for t, origen, k in self.teclas_log:
+                f.write(f"  t={t:7.2f}s{' (calibrando)' if t < 0 else ''}  origen={origen:8s}  tecla={chr(k) if 32 <= k < 127 else k!r}\n")
+            if not self.teclas_log:
+                f.write("  (ninguna: ni la ventana ni la terminal recibieron teclas)\n")
 
     def _guardar(self, registro):
         with open(os.path.join(self.carpeta, "marcas.csv"), "w", newline="", encoding="utf-8") as f:

@@ -111,6 +111,10 @@ class PruebasVista(unittest.TestCase):
             with open(os.path.join(carpeta, "marcas.csv"), encoding="utf-8", newline="") as f:
                 marcas = [fila["marca"] for fila in csv.DictReader(f)]
             self.assertEqual(marcas, ["sale_persona", "aplauso", "dos_personas"])   # la 'e' fue prueba de teclado
+            with open(os.path.join(carpeta, "teclas_debug.txt"), encoding="utf-8") as f:
+                dep = f.read()
+            self.assertIn("Teclas recibidas: 4 | marcas validas: 3", dep)       # e (prueba) + x + a + d
+            self.assertIn("origen=ventana", dep)
 
     @unittest.skipUnless(sys.platform != "win32", "requiere pty")
     def test_lector_de_teclado_desde_una_terminal_real(self):

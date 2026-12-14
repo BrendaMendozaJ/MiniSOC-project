@@ -55,7 +55,7 @@ EOF
     fi
     trap '[ -n "$TPID" ] && kill "$TPID" 2>/dev/null' EXIT
 
-    python jetson/vista_en_vivo.py --guiada --segundos "$SEG" --carpeta "$CARP"
+    python -u jetson/vista_en_vivo.py --guiada --segundos "$SEG" --carpeta "$CARP" 2>&1 | tee "$CARP/consola_vista.txt"
 
     [ -n "$TPID" ] && kill "$TPID" 2>/dev/null
     TPID=""
