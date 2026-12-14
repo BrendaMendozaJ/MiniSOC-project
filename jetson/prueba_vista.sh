@@ -2,7 +2,7 @@
 # =============================================================================
 #  prueba_vista.sh  -  Prueba en pantalla CON marcas y consumo medido, en un comando
 #
-#      bash jetson/prueba_vista.sh            (duracion por defecto: 120 s = 3 rondas)
+#      bash jetson/prueba_vista.sh            (duracion por defecto: 150 s = 3 rondas de 50 s)
 #      SEG=80 bash jetson/prueba_vista.sh     (otra duracion)
 #
 #  Hace todo junto: guarda la corrida anterior (no la borra), mide la Jetson con
@@ -12,7 +12,7 @@
 # =============================================================================
 set -u
 cd "$(dirname "$0")/.." || exit 1
-SEG="${SEG:-120}"
+SEG="${SEG:-150}"
 CARP="resultados_jetson/vista"
 [ -f "$HOME/minisoc-env/bin/activate" ] && source "$HOME/minisoc-env/bin/activate"
 export DISPLAY="${DISPLAY:-:0}"
@@ -29,11 +29,12 @@ if [ "${SOLO_ANALIZAR:-0}" != "1" ]; then
 
 =========================== ANTES DE EMPEZAR ===========================
  1. Primeros ~20 s: CALIBRA el audio -> NADIE en cuadro y SILENCIO total.
- 2. Despues la pantalla indica la escena (RONDA 1, 2, 3...), cada 40 s:
-      0-10 s  nadie en cuadro, silencio
-     10-20 s  ENTRA una persona, sin hacer ruido        -> tecla  e
-     20-30 s  APLAUDAN 3 veces fuerte, con la persona   -> tecla  a  (al aplaudir)
-     30-40 s  la persona SALE y alguien aplaude          -> tecla  x  (al salir), a (al aplaudir)
+ 2. Despues la pantalla indica la escena (RONDA 1, 2, 3...), cada 50 s:
+      0-10 s  TODOS FUERA del cuadro, silencio            -> x  (si venian de la ronda anterior)
+     10-20 s  ENTRA UNA persona, sin hacer ruido          -> e
+     20-30 s  APLAUDAN 3 veces fuerte, con la persona     -> a  (al aplaudir)
+     30-40 s  la persona SALE y alguien aplaude           -> x (al salir), a (al aplaudir)
+     40-50 s  ENTRAN 2 o 3 personas, sin hacer ruido      -> d  (prueba de R2)
  3. UNA persona maneja el teclado y pulsa la tecla EN EL MOMENTO REAL.
  4. IMPORTANTE: antes de la primera tecla, haz CLIC sobre la ventana del video
     (si el foco queda en la terminal las marcas NO se registran).

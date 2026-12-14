@@ -166,7 +166,7 @@ ventana: ejecutar desde la pantalla de la Jetson (no por SSH), `sudo apt install
 
 ## Prueba en pantalla con marcas y consumo (un comando)
 
-    bash jetson/prueba_vista.sh            # 120 s = 3 rondas de la escena guiada (SEG=80 para otra duracion)
+    bash jetson/prueba_vista.sh            # 150 s = 3 rondas de 50 s de la escena guiada (SEG=80 para otra duracion)
 
 Guarda la corrida anterior (`vista_anterior_*`), mide la Jetson con `tegrastats`, abre la ventana de la camara y al
 final `jetson/analizar_vista.py` compara las marcas del operador (e / x / a) con las alertas y resume el consumo.

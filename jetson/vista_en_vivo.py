@@ -9,6 +9,7 @@ Ejecutar (en la pantalla de la Jetson, con el entorno activado):
 Teclas (con la ventana de la camara seleccionada):
     q  salir           s  guardar una captura de la pantalla en ~/capturas_minisoc/ (fuera del repositorio)
     e  marca "entra una persona"    x  marca "sale la persona"    a  marca "aplauso"
+    d  marca "entran 2 o mas personas"
 Las marcas las pone quien opera el teclado en el momento real (retraso humano ~0,3 s): sirven como verdad-terreno
 aproximada para comparar luego con las alertas.
 
@@ -38,10 +39,11 @@ from minisoc.respuesta import Respuesta  # noqa: E402
 from minisoc.utilidades import guardar_txt  # noqa: E402
 
 COLORES = {"INFO": (200, 200, 200), "BAJA": (0, 200, 0), "MEDIA": (0, 165, 255), "ALTA": (0, 0, 255)}   # BGR
-FASES_GUIADAS = [(0, "LINEA BASE: nadie en cuadro y silencio"), (10, "ENTRA UNA persona, sin hacer ruido"),
-                 (20, "APLAUDAN 3 veces con la persona en cuadro"), (30, "La persona SALE y alguien aplaude")]
-CICLO_S = 40          # la escena guiada se repite cada CICLO_S segundos (mas rondas = mas casos para evaluar)
-TECLAS_MARCA = {ord("e"): "entra_persona", ord("x"): "sale_persona", ord("a"): "aplauso"}
+FASES_GUIADAS = [(0, "TODOS FUERA del cuadro y SILENCIO (tecla x al salir)"), (10, "ENTRA UNA persona, sin hacer ruido (e)"),
+                 (20, "APLAUDAN 3 veces con la persona en cuadro (a)"), (30, "La persona SALE (x) y alguien aplaude (a)"),
+                 (40, "ENTRAN 2 o 3 personas sin hacer ruido (d)")]
+CICLO_S = 50          # la escena guiada se repite cada CICLO_S segundos (mas rondas = mas casos para evaluar)
+TECLAS_MARCA = {ord("e"): "entra_persona", ord("x"): "sale_persona", ord("a"): "aplauso", ord("d"): "dos_personas"}
 
 
 def detectar_camara(max_indice=4):
@@ -264,7 +266,7 @@ class VistaEnVivo:
                     escritor.write(imagen)
                 if self.mostrar:
                     try:
-                        cv2.imshow("Mini-SOC Jetson  (q salir | s captura | e entra | x sale | a aplauso)", imagen)
+                        cv2.imshow("Mini-SOC Jetson  (q salir | s captura | e entra | d dos+ | x sale | a aplauso)", imagen)
                     except cv2.error as ex:
                         raise RuntimeError("No se pudo abrir la ventana. Ejecuten desde la pantalla de la Jetson "
                                            "(o con export DISPLAY=:0) y con opencv-python (no 'headless').") from ex

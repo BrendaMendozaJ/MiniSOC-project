@@ -66,12 +66,16 @@ class AnalizadorVista:
         """Devuelve (lineas_de_texto, resumen_dict)."""
         usadas, filas = set(), []
         presente = False
-        res = {"entra": [0, 0, []], "aplauso_con": [0, 0, []], "aplauso_sin": [0, 0, []]}
+        res = {"entra": [0, 0, []], "dos": [0, 0, []], "aplauso_con": [0, 0, []], "aplauso_sin": [0, 0, []]}
         for t, marca in self.marcas:
             if marca == "entra_persona":
                 presente = True
                 i = self._buscar(t, ("R4", "R2", "R1"), usadas)
                 clave, esperado = "entra", "alerta de persona (R4/R2/R1)"
+            elif marca == "dos_personas":
+                presente = True
+                i = self._buscar(t, ("R2", "R1"), usadas)
+                clave, esperado = "dos", "R2 MEDIA (2 o mas personas)"
             elif marca == "sale_persona":
                 presente = False
                 filas.append(f"  [{t:7.2f}s] sale_persona      -> (no se espera alerta)")
@@ -163,7 +167,7 @@ class AnalizadorVista:
                   "   Repitan haciendo CLIC en la ventana del video antes de pulsar e / x / a."]
         else:
             L += ["", f"MARCAS vs ALERTAS (ventana: hasta {self.ventana_s:.0f} s despues de la marca)", *filas, ""]
-            etiquetas = {"entra": "Entradas de persona", "aplauso_con": "Aplausos CON persona (alerta de sonido)",
+            etiquetas = {"entra": "Entradas de UNA persona", "dos": "Entradas de 2 o mas personas (R2)", "aplauso_con": "Aplausos CON persona (alerta de sonido)",
                          "aplauso_sin": "Aplausos SIN persona (alerta de sonido)"}
             L.append("RESUMEN")
             for clave, (n, ok, lats) in res.items():
