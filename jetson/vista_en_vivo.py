@@ -39,8 +39,8 @@ from minisoc.utilidades import guardar_txt  # noqa: E402
 
 COLORES = {"INFO": (200, 200, 200), "BAJA": (0, 200, 0), "MEDIA": (0, 165, 255), "ALTA": (0, 0, 255)}   # BGR
 FASES_GUIADAS = [(0, "LINEA BASE: nadie en cuadro y silencio"), (10, "ENTRA UNA persona, sin hacer ruido"),
-                 (20, "APLAUDAN 3 veces con la persona en cuadro"), (30, "La persona SALE y alguien aplaude"),
-                 (40, "FIN: quietos")]
+                 (20, "APLAUDAN 3 veces con la persona en cuadro"), (30, "La persona SALE y alguien aplaude")]
+CICLO_S = 40          # la escena guiada se repite cada CICLO_S segundos (mas rondas = mas casos para evaluar)
 TECLAS_MARCA = {ord("e"): "entra_persona", ord("x"): "sale_persona", ord("a"): "aplauso"}
 
 
@@ -196,8 +196,8 @@ class VistaEnVivo:
         if calibrando:
             self._texto(img, "CALIBRANDO AUDIO ~20 s: nadie en cuadro y SILENCIO", (8, h // 2), 0.8, (0, 215, 255), 2)
         elif self.guiada:
-            fase = [txt for ini, txt in FASES_GUIADAS if t >= ini][-1]
-            self._texto(img, f">>> {fase}", (8, h // 2), 0.8, (255, 255, 0), 2)
+            fase = [txt for ini, txt in FASES_GUIADAS if (t % CICLO_S) >= ini][-1]
+            self._texto(img, f">>> RONDA {int(t // CICLO_S) + 1}: {fase}", (8, h // 2), 0.8, (255, 255, 0), 2)
         if marca:
             self._texto(img, f"marca: {marca}", (w - 260, 80), 0.6, (255, 255, 0), 2)
         for i, (ta, sev, regla, desc) in enumerate(self.alertas[-4:]):

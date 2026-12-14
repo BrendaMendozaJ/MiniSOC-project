@@ -163,3 +163,13 @@ ventana: ejecutar desde la pantalla de la Jetson (no por SSH), `sudo apt install
 | `PortAudioError` o sin sonido | `python3 -m sounddevice`, probar otro `--microfono`, y revisar que `libportaudio2` este instalado. |
 | Se cuelga o se reinicia al medir | Fuente de poder que no es la original, o sobrecalentamiento. |
 | Falta ffmpeg al normalizar el video | `sudo apt install ffmpeg`. |
+
+## Prueba en pantalla con marcas y consumo (un comando)
+
+    bash jetson/prueba_vista.sh            # 120 s = 3 rondas de la escena guiada (SEG=80 para otra duracion)
+
+Guarda la corrida anterior (`vista_anterior_*`), mide la Jetson con `tegrastats`, abre la ventana de la camara y al
+final `jetson/analizar_vista.py` compara las marcas del operador (e / x / a) con las alertas y resume el consumo.
+Salida: `resultados_jetson/vista/analisis_vista.txt`. Las marcas son verdad-terreno aproximada (retraso humano ~0,3 s):
+el analisis NO es un MTTD formal y pocos casos no dan un recall generalizable. Antes de pulsar teclas, hacer clic en la
+ventana del video. Para bajar los resultados de texto en un zip: `bash jetson/empaquetar.sh`.
